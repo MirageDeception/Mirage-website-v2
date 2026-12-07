@@ -30,7 +30,7 @@
     ['logs-bucket-public', 'i-layers'], ['payments-queue-test', 'i-workflow'], ['deploy-pipeline-keys', 'i-workflow'], ['user-profile-db-snapshot', 'i-database'],
     ['web-frontend-staging-admin', 'i-server'], ['session-cache-dump', 'i-database'], ['vpn-gateway-break-glass', 'i-lock'], ['metrics-collector-root', 'i-brain']];
   // [section, real pieces, decoys, subtle?]
-  const LEVELS = [['#problem', 2, 1, 0], ['#process', 2, 2, 0], ['#in-action', 2, 2, 0], ['#architecture', 2, 2, 0], ['#different', 2, 2, 1],
+  const LEVELS = [['#problem', 2, 1, 0], ['#process', 2, 2, 0], ['#in-action', 2, 2, 0], ['#architecture', 2, 2, 0], ['#portal', 2, 2, 1], ['#different', 2, 2, 1],
     ['#advantages', 2, 3, 1], ['#coverage', 2, 2, 1], ['#quickstart', 2, 3, 1], ['.pitch', 2, 3, 1]];
   const LIVES = 5, TIME = 100, PENALTY = 10;
 
@@ -185,7 +185,7 @@
     const pad = 12;
     const rel = (r) => ({ l: r.left - hr.left - pad, t: r.top - hr.top - pad, r: r.right - hr.left + pad, b: r.bottom - hr.top + pad });
     const hard = $$('h2, h3, p, li, .btn, img, .cta, .lede', host).filter((e) => e.offsetParent).map((e) => rel(e.getBoundingClientRect()));
-    const soft = $$('.panel, .step, .graph, .ar-anim, .arch-diagram, .arch-note, .cmp, .adv, .pack, .term, .road, .head-c, .qs > div', host).filter((e) => e.offsetParent).map((e) => rel(e.getBoundingClientRect()));
+    const soft = $$('.panel, .step, .graph, .ar-anim, .arch-diagram, .arch-note, .portal-showcase, .cmp, .adv, .pack, .term, .road, .head-c, .qs > div', host).filter((e) => e.offsetParent).map((e) => rel(e.getBoundingClientRect()));
     const sizes = l.pieces.map((p) => ({ w: p.el.offsetWidth, h: p.el.offsetHeight }));
     const hits = (a, list) => list.some((b) => a.l < b.r && a.r > b.l && a.t < b.b && a.b > b.t);
     const edge = innerWidth < 700 ? 10 : 18;

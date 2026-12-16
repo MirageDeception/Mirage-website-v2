@@ -4,7 +4,7 @@
 // of the wheel (hub to label), so anywhere in that slice highlights the handle and clicking it sails there.
 (function () {
   if (new URLSearchParams(location.search).get('wheel') === 'off') return;
-  const SECTIONS = [['#top', 'Top'], ['#problem', 'The problem'], ['#process', 'How it works'], ['#in-action', 'In action'], ['#architecture', 'Architecture'],
+  const SECTIONS = [['#top', 'Top'], ['#problem', 'The problem'], ['#process', 'How it works'], ['#in-action', 'In action'],
     ['#portal', 'Portal'], ['#different', 'Why MIRAGE'], ['#advantages', 'Advantages'], ['#coverage', 'Coverage'], ['#quickstart', 'Quickstart'], ['.pitch', 'Join the mission']]
     .map(([sel, name]) => ({ el: document.querySelector(sel), name })).filter((s) => s.el);
   const N = SECTIONS.length, STEP = 360 / N;

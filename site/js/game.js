@@ -30,7 +30,7 @@
     ['logs-bucket-public', 'i-layers'], ['payments-queue-test', 'i-workflow'], ['deploy-pipeline-keys', 'i-workflow'], ['user-profile-db-snapshot', 'i-database'],
     ['web-frontend-staging-admin', 'i-server'], ['session-cache-dump', 'i-database'], ['vpn-gateway-break-glass', 'i-lock'], ['metrics-collector-root', 'i-brain']];
   // [section, real pieces, decoys, subtle?]
-  const LEVELS = [['#problem', 2, 1, 0], ['#process', 2, 2, 0], ['#in-action', 2, 2, 0], ['#architecture', 2, 2, 0], ['#portal', 2, 2, 1], ['#different', 2, 2, 1],
+  const LEVELS = [['#problem', 2, 1, 0], ['#process', 2, 2, 0], ['#in-action', 2, 2, 0], ['#portal', 2, 2, 1], ['#different', 2, 2, 1],
     ['#advantages', 2, 3, 1], ['#coverage', 2, 2, 1], ['#quickstart', 2, 3, 1], ['.pitch', 2, 3, 1]];
   const LIVES = 5, TIME = 100, PENALTY = 10;
 

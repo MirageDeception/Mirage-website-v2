@@ -167,7 +167,7 @@
   });
 
   // ---- groups of cards rise in one after another ----
-  $('.three, .steps, .arch-notes, .posts, .team, .road').forEach((g) => {
+  $('.three, .steps, .posts, .team, .road').forEach((g) => {
     gsap.from(g.children, {
       y: 40, opacity: 0, duration: .95, ease: 'power3.out', stagger: .11, clearProps: 'transform,opacity',
       scrollTrigger: { ...once(g), onEnter: () => g.classList.add('drawn') },
@@ -175,17 +175,9 @@
   });
 
   // ---- big visuals ease up and settle ----
-  $('.graph, .ar-anim, .arch-diagram, .portal-showcase, .term').forEach((el) => {
+  $('.graph, .ar-anim, .portal-showcase, .term').forEach((el) => {
     gsap.from(el, { y: 56, opacity: 0, scale: .975, duration: 1.2, ease: 'power3.out', clearProps: 'transform,opacity', scrollTrigger: once(el, 'top 90%') });
   });
-
-  // architecture: accounts slide in from the left, then the hub's stages light up in order
-  const arch = document.querySelector('.arch-diagram');
-  if (arch) {
-    gsap.timeline({ scrollTrigger: once(arch, 'top 75%') })
-      .from($('.arch-spoke', arch), { x: -28, opacity: 0, duration: .8, ease: 'power3.out', stagger: .12, clearProps: 'transform,opacity' }, .3)
-      .from($('.arch-node', arch), { y: 22, opacity: 0, duration: .8, ease: 'power3.out', stagger: .14, clearProps: 'transform,opacity' }, .55);
-  }
 
   // comparison table: row by row
   const cmp = document.querySelector('.cmp');
